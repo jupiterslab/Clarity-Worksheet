@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Your Free Skill Clarity Worksheet — Jupiter's Lab Creative Studio</title>
+<!-- Supabase Library -->
+<script src="https://unpkg.com/@supabase/supabase-js@2"></script>
 <style>
   :root {
     --navy: #0D1B3E;
@@ -272,7 +274,11 @@
       <textarea id="sentence" rows="3" placeholder="Write your one sentence here..." oninput="updatePreview()"></textarea>
       <div class="sentence-preview" id="preview" style="display:none;"></div>
     </div>
-    <div class="nav-row"><button class="btn-ghost" onclick="go(4)">← Back</button><button class="btn-primary" onclick="showResults()">See my results →</button></div>
+    <div class="nav-row">
+      <button class="btn-ghost" onclick="go(4)">← Back</button>
+      <!-- UPDATED BUTTON FOR SUPABASE -->
+      <button class="btn-primary" id="submit-btn" onclick="submitWorksheet()">See my results →</button>
+    </div>
   </div>
 
   <!-- RESULTS -->
@@ -287,6 +293,11 @@
 </div>
 
 <script>
+// --- SUPABASE CONFIGURATION ---
+const supabaseUrl = 'YOUR_SUPABASE_URL_HERE';
+const supabaseKey = 'YOUR_SUPABASE_ANON_KEY_HERE';
+const supabaseClient = supabase.createClient(supabaseUrl, supabaseKey);
+
 const scaleQs = [
   { id:"r1", text:"I can clearly explain what I do and who I help in one sentence." },
   { id:"r2", text:"I know what I would charge for my primary skill." },
@@ -397,6 +408,69 @@ function showResults() {
       <strong style="color:var(--color-text-primary);">Score guide:</strong> 5–12 = Early Stage (e-book) &nbsp;&middot;&nbsp; 13–19 = Getting Ready (Hella Build) &nbsp;&middot;&nbsp; 20–25 = Ready to Move (Assessment)
     </div>`;
   go("result");
+}
+
+// --- SUPABASE SUBMIT FUNCTION ---
+async function submitWorksheet() {
+  const btn = document.getElementById("submit-btn");
+  const name = document.getElementById("name").value.trim() || "Anonymous";
+  
+  // Grab the email from the URL parameter if it exists
+  const email = new URLSearchParams(window.location.search).get('email') || "No email tracked";
+
+  // Visual feedback
+  btn.textContent = "Loading results...";
+  btn.disabled = true;
+  btn.style.opacity = "0.7";
+
+  // Package the data
+  const formData = {
+    where: Array.from(document.querySelectorAll('#where input:checked')).map(el => el.value),
+    q1a: document.getElementById("q1a").value,
+    q1b: document.getElementById("q1b").value,
+    skills: Array.from(document.querySelectorAll('.skill-row')).map(row => ({
+      name: row.querySelector('.sk-name').value,
+      source: row.querySelector('.sk-src').value
+    })).filter(s => s.name),
+    top1: document.getElementById("top1").value,
+    top2: document.getElementById("top2").value,
+    top3: document.getElementById("top3").value,
+    enjoy: document.getElementById("enjoy").value,
+    best: document.getElementById("best").value,
+    q3a: document.getElementById("q3a").value,
+    q3b: document.getElementById("q3b").value,
+    price: document.getElementById("price").value,
+    per: document.querySelector('input[name="per"]:checked')?.value || null,
+    paid: document.querySelector('input[name="paid"]:checked')?.value || null,
+    q4a: document.getElementById("q4a").value,
+    q4b: document.getElementById("q4b").value,
+    q4c: document.getElementById("q4c").value,
+    network: Array.from(document.querySelectorAll('#network input:checked')).map(el => el.value),
+    person_name: document.getElementById("person-name").value,
+    person_why: document.getElementById("person-why").value,
+    sentence: document.getElementById("sentence").value,
+    scores: scores
+  };
+
+  try {
+    const { error } = await supabaseClient
+      .from('worksheet_answers')
+      .insert([
+        { name: name, email: email, answers: formData }
+      ]);
+
+    if (error) {
+      console.error("Supabase Error:", error);
+    }
+  } catch (err) {
+    console.error("Fetch Error:", err);
+  }
+
+  // Restore button and show results regardless of database success/fail
+  btn.textContent = "See my results →";
+  btn.disabled = false;
+  btn.style.opacity = "1";
+  showResults();
 }
 
 buildScales();
