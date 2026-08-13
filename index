@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Free Skill Clarity Worksheet — Jupiter's Lab Creative Studio</title>
+<style>
+  :root {
+    --navy: #0D1B3E;
+    --lav: #C8B8E8;
+    --deep-lav: #7B5EA7;
+    --green: #B8DCC8;
+    --pale-lav: #F0ECF9;
+    --pale-green: #EBF5EF;
+    --pale-cream: #EEF0F8;
+    --color-text-primary: #111111;
+    --color-text-secondary: #555555;
+    --color-background-primary: #ffffff;
+    --color-background-secondary: #f7f7f7;
+    --color-border-tertiary: rgba(0,0,0,0.12);
+    --color-border-secondary: rgba(0,0,0,0.22);
+    --border-radius-md: 8px;
+    --border-radius-lg: 12px;
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--font-sans); background: #f4f4f4; min-height: 100vh; padding: 2rem 1rem; }
+  #ws { font-family: var(--font-sans); max-width: 680px; margin: 0 auto; background: #fff; border-radius: 16px; padding: 2rem; box-shadow: 0 4px 24px rgba(0,0,0,0.08); }
+  .brand-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 0.5px solid var(--color-border-tertiary); }
+  .brand-name { font-size: 13px; font-weight: 600; color: var(--navy); letter-spacing: 0.04em; }
+  .brand-sub { font-size: 11px; color: var(--deep-lav); }
+  .progress-bar { height: 4px; background: var(--color-border-tertiary); border-radius: 2px; margin-bottom: 1.5rem; overflow: hidden; }
+  .progress-fill { height: 100%; background: var(--deep-lav); border-radius: 2px; transition: width 0.4s ease; }
+  .section-label { font-size: 11px; font-weight: 500; letter-spacing: 0.08em; color: var(--deep-lav); text-transform: uppercase; margin-bottom: 0.5rem; }
+  .section-title { font-size: 22px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 0.25rem; line-height: 1.3; }
+  .section-sub { font-size: 14px; color: var(--color-text-secondary); margin-bottom: 1.5rem; line-height: 1.6; }
+  .intro-box { background: var(--color-background-secondary); border-radius: var(--border-radius-lg); border: 0.5px solid var(--color-border-tertiary); padding: 1rem 1.25rem; margin-bottom: 1.5rem; font-size: 14px; color: var(--color-text-secondary); line-height: 1.6; }
+  .note-box { border-left: 3px solid var(--green); background: var(--pale-green); border-radius: 0 var(--border-radius-md) var(--border-radius-md) 0; padding: 0.75rem 1rem; margin: 1rem 0; font-size: 13px; color: var(--color-text-secondary); line-height: 1.6; }
+  .q-block { margin-bottom: 1.5rem; }
+  .q-label { font-size: 14px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 0.25rem; line-height: 1.5; }
+  .q-hint { font-size: 12px; color: var(--color-text-secondary); margin-bottom: 0.5rem; font-style: italic; line-height: 1.5; }
+  textarea, input[type="text"] { width: 100%; border: 0.5px solid var(--color-border-secondary); border-radius: var(--border-radius-md); padding: 0.6rem 0.75rem; font-size: 14px; font-family: var(--font-sans); color: var(--color-text-primary); background: var(--color-background-primary); resize: vertical; line-height: 1.5; }
+  textarea:focus, input[type="text"]:focus { outline: none; border-color: var(--deep-lav); box-shadow: 0 0 0 2px rgba(123,94,167,0.15); }
+  .check-group { display: flex; flex-direction: column; gap: 6px; }
+  .check-item { display: flex; align-items: flex-start; gap: 10px; padding: 8px 12px; border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-md); cursor: pointer; transition: background 0.15s, border-color 0.15s; }
+  .check-item:hover { background: var(--color-background-secondary); border-color: var(--color-border-secondary); }
+  .check-item.selected { background: var(--pale-lav); border-color: var(--deep-lav); }
+  .check-item input { display: none; }
+  .check-box { width: 16px; height: 16px; min-width: 16px; border: 1.5px solid var(--color-border-secondary); border-radius: 3px; margin-top: 2px; display: flex; align-items: center; justify-content: center; transition: background 0.15s, border-color 0.15s; }
+  .check-item.selected .check-box { background: var(--deep-lav); border-color: var(--deep-lav); }
+  .check-box svg { display: none; }
+  .check-item.selected .check-box svg { display: block; }
+  .check-text { font-size: 13px; color: var(--color-text-primary); line-height: 1.5; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .scale-wrap { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+  .scale-btn { padding: 8px 4px; border: 0.5px solid var(--color-border-secondary); border-radius: var(--border-radius-md); cursor: pointer; text-align: center; font-size: 12px; color: var(--color-text-secondary); background: var(--color-background-primary); transition: all 0.15s; line-height: 1.3; font-family: var(--font-sans); }
+  .scale-btn:hover { border-color: var(--deep-lav); color: var(--deep-lav); }
+  .scale-btn.selected { background: var(--pale-lav); border-color: var(--deep-lav); color: var(--deep-lav); font-weight: 500; }
+  .price-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; align-items: start; }
+  .nav-row { display: flex; justify-content: space-between; align-items: center; margin-top: 2rem; }
+  .btn-primary { background: var(--navy); color: #fff; border: none; border-radius: var(--border-radius-md); padding: 0.6rem 1.5rem; font-size: 14px; font-weight: 500; cursor: pointer; font-family: var(--font-sans); transition: opacity 0.15s; }
+  .btn-primary:hover { opacity: 0.85; }
+  .btn-ghost { background: transparent; color: var(--color-text-secondary); border: 0.5px solid var(--color-border-secondary); border-radius: var(--border-radius-md); padding: 0.6rem 1.25rem; font-size: 14px; cursor: pointer; font-family: var(--font-sans); transition: all 0.15s; }
+  .btn-ghost:hover { background: var(--color-background-secondary); }
+  .result-card { border-radius: var(--border-radius-lg); padding: 1.5rem; margin-bottom: 1rem; border: 0.5px solid var(--color-border-tertiary); }
+  .result-score { font-size: 48px; font-weight: 500; line-height: 1; }
+  .result-tier { font-size: 13px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 0.5rem; }
+  .result-headline { font-size: 20px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 0.5rem; line-height: 1.3; }
+  .result-body { font-size: 14px; color: var(--color-text-secondary); line-height: 1.6; margin-bottom: 1rem; }
+  .cta-box { background: var(--navy); border-radius: var(--border-radius-lg); padding: 1.25rem 1.5rem; margin-top: 1.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+  .cta-text { color: #fff; font-size: 15px; font-weight: 500; }
+  .cta-sub { color: var(--lav); font-size: 13px; margin-top: 2px; }
+  .cta-btn { background: var(--lav); color: var(--navy); border: none; border-radius: var(--border-radius-md); padding: 0.6rem 1.25rem; font-size: 14px; font-weight: 500; cursor: pointer; font-family: var(--font-sans); white-space: nowrap; }
+  .skill-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-bottom: 0.5rem; }
+  .step { display: none; }
+  .step.active { display: block; }
+  .sentence-preview { background: var(--pale-cream); border-radius: var(--border-radius-md); padding: 0.75rem 1rem; font-size: 14px; color: var(--color-text-primary); line-height: 1.7; margin-top: 0.75rem; border: 0.5px solid var(--color-border-tertiary); font-style: italic; min-height: 48px; }
+  @media (max-width: 500px) {
+    .two-col, .price-row, .skill-row { grid-template-columns: 1fr; }
+    .scale-wrap { grid-template-columns: repeat(3, 1fr); }
+    #ws { padding: 1.25rem; }
+  }
+</style>
+</head>
+<body>
+<nav style="background:#0D1B3E;padding:14px 24px;display:flex;justify-content:space-between;align-items:center;">
+  <div style="font-size:13px;font-weight:700;color:#fff;letter-spacing:0.05em;">JUPITER'S LAB CREATIVE STUDIO</div>
+  <div style="font-size:12px;color:#C8B8E8;">Your personal worksheet</div>
+</nav>
+<div style="background:#0A1530;padding:10px 24px;text-align:center;">
+  <span style="font-size:11px;color:#5A7A9A;">This worksheet was sent exclusively to you. Please do not share the link.</span>
+</div>
+<div id="ws">
+  <div class="brand-header">
+    <div>
+      <div class="brand-name">JUPITER'S LAB CREATIVE STUDIO</div>
+      <div class="brand-sub">C.O.R.E. Framework</div>
+    </div>
+    <div style="font-size:11px; color:var(--color-text-secondary); text-align:right;">Free Skill Clarity<br>Worksheet</div>
+  </div>
+
+  <div class="progress-bar"><div class="progress-fill" id="prog" style="width:20%"></div></div>
+
+  <!-- SECTION 1 -->
+  <div class="step active" id="s1">
+    <div class="section-label">Section 1 of 5</div>
+    <div class="section-title">Who you are</div>
+    <div class="section-sub">Start here. No wrong answers.</div>
+    <div class="q-block">
+      <div class="q-label">Your name</div>
+      <input type="text" id="name" placeholder="First name is fine">
+    </div>
+    <div class="q-block">
+      <div class="q-label">Where are you right now?</div>
+      <div class="check-group" id="where">
+        <label class="check-item"><input type="checkbox" value="student"><div class="check-box"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4l3 3 5-6" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="check-text">Currently a student</span></label>
+        <label class="check-item"><input type="checkbox" value="grad"><div class="check-box"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4l3 3 5-6" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="check-text">Recent graduate (within the last 2 years)</span></label>
+        <label class="check-item"><input type="checkbox" value="working"><div class="check-box"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4l3 3 5-6" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="check-text">Working a job but want to build something on the side</span></label>
+        <label class="check-item"><input type="checkbox" value="freelance"><div class="check-box"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4l3 3 5-6" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="check-text">Already freelancing or doing something informally</span></label>
+        <label class="check-item"><input type="checkbox" value="tried"><div class="check-box"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4l3 3 5-6" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="check-text">I've tried starting something before but it didn't stick</span></label>
+      </div>
+    </div>
+    <div class="q-block">
+      <div class="q-label">What is one thing people come to you for — without you advertising it?</div>
+      <div class="q-hint">Think about who texts or calls you when they need help. What do they ask for?</div>
+      <textarea id="q1a" rows="3" placeholder="Write whatever comes to mind first..."></textarea>
+    </div>
+    <div class="q-block">
+      <div class="q-label">What do you do so naturally that you forget not everyone can do it?</div>
+      <div class="q-hint">The thing that feels obvious to you but amazes other people.</div>
+      <textarea id="q1b" rows="3" placeholder="Don't overthink this one..."></textarea>
+    </div>
+    <div class="nav-row"><div></div><button class="btn-primary" onclick="go(2)">Next →</button></div>
+  </div>
+
+  <!-- SECTION 2 -->
+  <div class="step" id="s2">
+    <div class="section-label">Section 2 of 5</div>
+    <div class="section-title">Your skills</div>
+    <div class="section-sub">List everything. Don't filter. Don't rank.</div>
+    <div class="note-box">A skill is anything you can do repeatedly that produces a result for someone else. It doesn't have to be technical or come with a degree. It just has to work.</div>
+    <div class="q-block">
+      <div class="q-label">List your skills — formal or informal, trained or self-taught</div>
+      <div class="q-hint">Add as many as you can think of. Leave nothing out because it seems too small.</div>
+      <div id="skill-rows">
+        <div class="skill-row"><input type="text" placeholder="Skill" class="sk-name"><input type="text" placeholder="Where did you get it?" class="sk-src"></div>
+        <div class="skill-row"><input type="text" placeholder="Skill" class="sk-name"><input type="text" placeholder="Where did you get it?" class="sk-src"></div>
+        <div class="skill-row"><input type="text" placeholder="Skill" class="sk-name"><input type="text" placeholder="Where did you get it?" class="sk-src"></div>
+        <div class="skill-row"><input type="text" placeholder="Skill" class="sk-name"><input type="text" placeholder="Where did you get it?" class="sk-src"></div>
+      </div>
+      <button class="btn-ghost" onclick="addSkillRow()" style="margin-top:0.5rem; font-size:13px;">+ Add another skill</button>
+    </div>
+    <div class="q-block">
+      <div class="q-label">Which three skills have people actually paid you for, asked you to do, or said you should charge for?</div>
+      <div class="two-col" style="gap:0.5rem; margin-top:0.25rem;">
+        <input type="text" id="top1" placeholder="1.">
+        <input type="text" id="top2" placeholder="2.">
+      </div>
+      <input type="text" id="top3" placeholder="3." style="margin-top:0.5rem;">
+    </div>
+    <div class="q-block">
+      <div class="q-label">Of those three — which do you enjoy most?</div>
+      <input type="text" id="enjoy">
+    </div>
+    <div class="q-block">
+      <div class="q-label">Which one are you best at — even if you don't love it most?</div>
+      <input type="text" id="best">
+    </div>
+    <div class="note-box">These two answers will usually point toward your most monetizable skill. Pay attention to the gap — or the overlap.</div>
+    <div class="nav-row"><button class="btn-ghost" onclick="go(1)">← Back</button><button class="btn-primary" onclick="go(3)">Next →</button></div>
+  </div>
+
+  <!-- SECTION 3 -->
+  <div class="step" id="s3">
+    <div class="section-label">Section 3 of 5</div>
+    <div class="section-title">The money question</div>
+    <div class="section-sub">Most people skip this in their head. Don't.</div>
+    <div class="intro-box">Answer the questions first — then figure out what the number could be. Your gut knows more than you think it does.</div>
+    <div class="q-block">
+      <div class="q-label">If someone asked you to help them with your top skill for one hour — what would you actually do for them?</div>
+      <div class="q-hint">Be specific. What is the task, session, or deliverable?</div>
+      <textarea id="q3a" rows="3" placeholder="Describe it like you're explaining it to a friend..."></textarea>
+    </div>
+    <div class="q-block">
+      <div class="q-label">What result would they have after working with you?</div>
+      <div class="q-hint">What would they know, have, feel, or be able to do that they couldn't before?</div>
+      <textarea id="q3b" rows="3" placeholder="Think in outcomes, not process..."></textarea>
+    </div>
+    <div class="q-block">
+      <div class="q-label">What do you think would be fair to charge for that?</div>
+      <div class="q-hint">Don't anchor to what others charge. What feels honest to you right now?</div>
+      <div class="price-row">
+        <div>
+          <div style="font-size:13px; color:var(--color-text-secondary); margin-bottom:4px;">My gut number</div>
+          <input type="text" id="price" placeholder="$ amount">
+        </div>
+        <div>
+          <div style="font-size:13px; color:var(--color-text-secondary); margin-bottom:4px;">Per</div>
+          <div class="check-group" id="per-type">
+            <label class="check-item" style="padding:6px 10px;"><input type="radio" name="per" value="hour"><div class="check-box" style="border-radius:50%;"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4l3 3 5-6" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="check-text">Hour</span></label>
+            <label class="check-item" style="padding:6px 10px;"><input type="radio" name="per" value="project"><div class="check-box" style="border-radius:50%;"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4l3 3 5-6" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="check-text">Session / project</span></label>
+            <label class="check-item" style="padding:6px 10px;"><input type="radio" name="per" value="month"><div class="check-box" style="border-radius:50%;"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4l3 3 5-6" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="check-text">Month (retainer)</span></label>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="q-block">
+      <div class="q-label">Have you ever been paid for this skill?</div>
+      <div class="check-group" id="paid-hist">
+        <label class="check-item"><input type="radio" name="paid" value="3"><div class="check-box" style="border-radius:50%;"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4l3 3 5-6" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="check-text">Yes — I've been paid and I know what I've charged</span></label>
+        <label class="check-item"><input type="radio" name="paid" value="2"><div class="check-box" style="border-radius:50%;"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4l3 3 5-6" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="check-text">Yes — but I undercharged or did it for free when I shouldn't have</span></label>
+        <label class="check-item"><input type="radio" name="paid" value="2"><div class="check-box" style="border-radius:50%;"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4l3 3 5-6" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="check-text">No — but people have asked me to do it</span></label>
+        <label class="check-item"><input type="radio" name="paid" value="1"><div class="check-box" style="border-radius:50%;"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4l3 3 5-6" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="check-text">No — but I know it's something people pay for</span></label>
+      </div>
+    </div>
+    <div class="nav-row"><button class="btn-ghost" onclick="go(2)">← Back</button><button class="btn-primary" onclick="go(4)">Next →</button></div>
+  </div>
+
+  <!-- SECTION 4 -->
+  <div class="step" id="s4">
+    <div class="section-label">Section 4 of 5</div>
+    <div class="section-title">Who needs this</div>
+    <div class="section-sub">You don't need a huge audience. You need to be clear.</div>
+    <div class="note-box">You don't need a huge audience to start. You need to be clear enough about who you help that when the right person shows up, they immediately know you're for them.</div>
+    <div class="q-block">
+      <div class="q-label">Who is the most obvious person who would pay for your top skill?</div>
+      <div class="q-hint">Think about their situation and struggle — not just demographics.</div>
+      <textarea id="q4a" rows="3" placeholder="What are they trying to do or solve?"></textarea>
+    </div>
+    <div class="q-block">
+      <div class="q-label">Finish these sentences</div>
+      <div style="margin-bottom:0.5rem;">
+        <div class="q-hint" style="margin-bottom:4px;">Before working with me, they struggle with...</div>
+        <textarea id="q4b" rows="2" placeholder="Be specific about the pain or problem..."></textarea>
+      </div>
+      <div>
+        <div class="q-hint" style="margin-bottom:4px;">After working with me, they are able to...</div>
+        <textarea id="q4c" rows="2" placeholder="What changes for them?"></textarea>
+      </div>
+    </div>
+    <div class="q-block">
+      <div class="q-label">Where do people like that already exist in your life or network?</div>
+      <div class="check-group" id="network">
+        <label class="check-item"><input type="checkbox" value="class"><div class="check-box"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4l3 3 5-6" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="check-text">Classmates or people in my program</span></label>
+        <label class="check-item"><input type="checkbox" value="work"><div class="check-box"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4l3 3 5-6" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="check-text">People I've worked with at a job or internship</span></label>
+        <label class="check-item"><input type="checkbox" value="community"><div class="check-box"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4l3 3 5-6" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="check-text">People in my community, church, or organization</span></label>
+        <label class="check-item"><input type="checkbox" value="social"><div class="check-box"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4l3 3 5-6" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="check-text">Social media followers or people who engage with me</span></label>
+        <label class="check-item"><input type="checkbox" value="referral"><div class="check-box"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4l3 3 5-6" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="check-text">Friends or family who have referred people to me</span></label>
+        <label class="check-item"><input type="checkbox" value="none"><div class="check-box"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4l3 3 5-6" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="check-text">I don't have a clear network yet — starting from scratch</span></label>
+      </div>
+    </div>
+    <div class="q-block">
+      <div class="q-label">Name one real person you know right now who would benefit from what you offer</div>
+      <div class="q-hint">You don't have to contact them. Just write the name. This makes it real.</div>
+      <div class="two-col">
+        <input type="text" id="person-name" placeholder="Their name">
+        <input type="text" id="person-why" placeholder="Why them?">
+      </div>
+    </div>
+    <div class="nav-row"><button class="btn-ghost" onclick="go(3)">← Back</button><button class="btn-primary" onclick="go(5)">Next →</button></div>
+  </div>
+
+  <!-- SECTION 5 -->
+  <div class="step" id="s5">
+    <div class="section-label">Section 5 of 5</div>
+    <div class="section-title">Readiness assessment</div>
+    <div class="section-sub">This is not a test. It's a mirror. Answer based on where you actually are.</div>
+    <div id="scale-questions"></div>
+    <div class="q-block" style="margin-top:1.5rem;">
+      <div class="q-label">Now put it all together — finish this sentence</div>
+      <div class="q-hint">My name is ___ and I help ___ do/get/become ___ using my skill in ___.</div>
+      <textarea id="sentence" rows="3" placeholder="Write your one sentence here..." oninput="updatePreview()"></textarea>
+      <div class="sentence-preview" id="preview" style="display:none;"></div>
+    </div>
+    <div class="nav-row"><button class="btn-ghost" onclick="go(4)">← Back</button><button class="btn-primary" onclick="showResults()">See my results →</button></div>
+  </div>
+
+  <!-- RESULTS -->
+  <div class="step" id="s-result">
+    <div class="section-label">Your results</div>
+    <div id="result-content"></div>
+    <div class="nav-row" style="margin-top:1rem;">
+      <button class="btn-ghost" onclick="go(5)">← Revise</button>
+      <button class="btn-primary" onclick="window.location.href='https://jupiterslabcreativestudio.com'">Visit Jupiter's Lab →</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const scaleQs = [
+  { id:"r1", text:"I can clearly explain what I do and who I help in one sentence." },
+  { id:"r2", text:"I know what I would charge for my primary skill." },
+  { id:"r3", text:"I have at least one person I could reach out to as a first client this week." },
+  { id:"r4", text:"I have a way for people to pay me or book me." },
+  { id:"r5", text:"I believe the skill I'm considering is genuinely worth paying for." },
+];
+const scaleVals = { "r1":{1:"Not yet",5:"Absolutely"}, "r2":{1:"No idea",5:"Clear number"}, "r3":{1:"No one",5:"Multiple people"}, "r4":{1:"Nothing set up",5:"Ready to go"}, "r5":{1:"Not sure",5:"100% yes"} };
+let scores = {};
+
+function buildScales() {
+  const wrap = document.getElementById("scale-questions");
+  scaleQs.forEach(q => {
+    const block = document.createElement("div");
+    block.className = "q-block";
+    block.innerHTML = `<div class="q-label" style="margin-bottom:0.5rem;">${q.text}</div><div class="scale-wrap" id="sw-${q.id}"></div>`;
+    const sw = block.querySelector(`#sw-${q.id}`);
+    for(let i=1;i<=5;i++){
+      const lbl = i===1?(scaleVals[q.id]?.[1]||"1"):i===5?(scaleVals[q.id]?.[5]||"5"):String(i);
+      const btn = document.createElement("button");
+      btn.className = "scale-btn";
+      btn.textContent = lbl;
+      btn.dataset.val = i;
+      btn.onclick = () => {
+        sw.querySelectorAll(".scale-btn").forEach(b=>b.classList.remove("selected"));
+        btn.classList.add("selected");
+        scores[q.id] = parseInt(i);
+      };
+      sw.appendChild(btn);
+    }
+    wrap.appendChild(block);
+  });
+}
+
+function go(n) {
+  document.querySelectorAll(".step").forEach(s=>s.classList.remove("active"));
+  document.getElementById(n==="result"?"s-result":"s"+n).classList.add("active");
+  document.getElementById("prog").style.width = (n==="result"?100:Math.round((n/5)*100))+"%";
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function addSkillRow() {
+  const wrap = document.getElementById("skill-rows");
+  const row = document.createElement("div");
+  row.className = "skill-row";
+  row.innerHTML = `<input type="text" placeholder="Skill" class="sk-name"><input type="text" placeholder="Where did you get it?" class="sk-src">`;
+  wrap.appendChild(row);
+}
+
+document.querySelectorAll(".check-item").forEach(item => {
+  item.addEventListener("click", () => {
+    const input = item.querySelector("input");
+    if(input.type==="checkbox"){
+      input.checked=!input.checked;
+      item.classList.toggle("selected",input.checked);
+    } else {
+      document.querySelectorAll(`input[name="${input.name}"]`).forEach(r=>r.closest(".check-item").classList.remove("selected"));
+      input.checked=true;
+      item.classList.add("selected");
+    }
+  });
+});
+
+function updatePreview() {
+  const val = document.getElementById("sentence").value.trim();
+  const preview = document.getElementById("preview");
+  if(val.length>10){ preview.style.display="block"; preview.textContent=val; }
+  else { preview.style.display="none"; }
+}
+
+function showResults() {
+  const total = Object.values(scores).reduce((a,b)=>a+b,0);
+  const name = document.getElementById("name").value.trim()||"You";
+  const enjoy = document.getElementById("enjoy").value.trim();
+  let tier,color,bg,headline,body,cta,ctaBtn,ctaUrl;
+  if(total<=12||total===0){
+    tier="Early stage"; color="#7B5EA7"; bg="#F0ECF9";
+    headline="You have something real — it just needs definition.";
+    body=`${name}, the clarity is there. The next step is naming it clearly enough that other people can see it too. The Hella Skillz e-book will walk you through exactly that — at your own pace, before you try to sell anything.`;
+    cta="Hella Skillz E-Book"; ctaBtn="Get the book →"; ctaUrl="https://jupiterslabcreativestudio.com";
+  } else if(total<=19){
+    tier="Getting ready"; color="#0D5C3A"; bg="#EBF5EF";
+    headline="You have clarity on the skill. The gap is structure.";
+    body=`${name}, you know what you're good at and who needs it. What's missing is the framework to build around it — the workflow, the client journey, the operational layer most people skip. That's exactly what Hella Build was designed for.`;
+    cta="Hella Build Course"; ctaBtn="Join the waitlist →"; ctaUrl="https://jupiterslabcreativestudio.com";
+  } else {
+    tier="Ready to move"; color="#0D1B3E"; bg="#EEF0F8";
+    headline="You know the skill, the audience, and the offer.";
+    body=`${name}, you're not stuck on clarity — you're stuck on infrastructure. A Brand & Business Assessment with Jupiter's Lab is the right next step. Let's build the foundation correctly.`;
+    cta="Brand & Business Assessment"; ctaBtn="Book the Assessment →"; ctaUrl="https://jupiterslabcreativestudio.com";
+  }
+  const display = total>0?total:"—";
+  document.getElementById("result-content").innerHTML=`
+    <div class="result-card" style="background:${bg}; border-color:${color}22;">
+      <div style="display:flex;align-items:baseline;gap:1rem;margin-bottom:0.75rem;">
+        <div class="result-score" style="color:${color};">${display}</div>
+        <div><div class="result-tier" style="color:${color};">${tier}</div><div style="font-size:12px;color:var(--color-text-secondary);">out of 25</div></div>
+      </div>
+      <div class="result-headline">${headline}</div>
+      <div class="result-body">${body}</div>
+      ${enjoy?`<div style="font-size:13px;color:var(--color-text-secondary);font-style:italic;border-top:0.5px solid ${color}22;padding-top:0.75rem;margin-top:0.25rem;">Your most enjoyed skill: <strong style="color:${color};">${enjoy}</strong></div>`:""}
+    </div>
+    <div class="cta-box">
+      <div><div class="cta-text">Your next step: ${cta}</div><div class="cta-sub">Jupiter's Lab Creative Studio &middot; jupiterslabcreativestudio.com</div></div>
+      <button class="cta-btn" onclick="window.location.href='${ctaUrl}'">${ctaBtn}</button>
+    </div>
+    <div style="margin-top:1rem;padding:1rem;background:var(--color-background-secondary);border-radius:var(--border-radius-md);font-size:13px;color:var(--color-text-secondary);line-height:1.6;">
+      <strong style="color:var(--color-text-primary);">Score guide:</strong> 5–12 = Early Stage (e-book) &nbsp;&middot;&nbsp; 13–19 = Getting Ready (Hella Build) &nbsp;&middot;&nbsp; 20–25 = Ready to Move (Assessment)
+    </div>`;
+  go("result");
+}
+
+buildScales();
+</script>
+</body>
+</html>
