@@ -293,8 +293,8 @@
 
 <script>
 // --- SUPABASE CONFIGURATION ---
-const supabaseUrl = https://amahvhivyxbfwprduwoh.supabase.co;
-const supabaseKey = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFtYWh2aGl2eXhiZndwcmR1d29oIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODY2MDk5OTQsImV4cCI6MjEwMjE4NTk5NH0.b8DRPZvNJTA_x7ctM0PCAD8qBsFWXfUAJrYJLlq_5nE;
+const supabaseUrl = 'https://amahvhivyxbfwprduwoh.supabase.co';
+const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFtYWh2aGl2eXhiZndwcmR1d29oIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODY2MDk5OTQsImV4cCI6MjEwMjE4NTk5NH0.b8DRPZvNJTA_x7ctM0PCAD8qBsFWXfUAJrYJLlq_5nE';
 const supabaseClient = supabase.createClient(supabaseUrl, supabaseKey);
 
 const scaleQs = [
@@ -346,21 +346,23 @@ function addSkillRow() {
   wrap.appendChild(row);
 }
 
-// --- FIXED CHECKBOX & RADIO LOGIC ---
+// --- BULLETPROOF CHECKBOX & RADIO EVENT LISTENER ---
 document.querySelectorAll(".check-item input").forEach(input => {
-  input.addEventListener("change", (e) => {
-    const item = e.target.closest(".check-item");
-    
-    if (input.type === "checkbox") {
-      // Toggles the purple background on or off
-      item.classList.toggle("selected", input.checked);
-    } else if (input.type === "radio") {
-      // Clears the purple background from all other options in the group
-      document.querySelectorAll(`input[name="${input.name}"]`).forEach(r => {
+  input.addEventListener("change", function() {
+    const item = this.closest(".check-item");
+    if (this.type === "checkbox") {
+      if(this.checked) {
+        item.classList.add("selected");
+      } else {
+        item.classList.remove("selected");
+      }
+    } else if (this.type === "radio") {
+      document.querySelectorAll(`input[name="${this.name}"]`).forEach(r => {
         r.closest(".check-item").classList.remove("selected");
       });
-      // Adds the purple background to the one you just clicked
-      item.classList.add("selected");
+      if(this.checked) {
+        item.classList.add("selected");
+      }
     }
   });
 });
@@ -416,10 +418,7 @@ function showResults() {
     </div>`;
   go("result");
 }
-// --- SUPABASE CONFIGURATION ---
-const supabaseUrl = https://amahvhivyxbfwprduwoh.supabase.co;
-const supabaseKey = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFtYWh2aGl2eXhiZndwcmR1d29oIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODY2MDk5OTQsImV4cCI6MjEwMjE4NTk5NH0.b8DRPZvNJTA_x7ctM0PCAD8qBsFWXfUAJrYJLlq_5nE;
-const supabaseClient = supabase.createClient(supabaseUrl, supabaseKey);
+
 // --- SUPABASE SUBMIT FUNCTION ---
 async function submitWorksheet() {
   const btn = document.getElementById("submit-btn");
