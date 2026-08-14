@@ -346,16 +346,20 @@ function addSkillRow() {
   wrap.appendChild(row);
 }
 
-// --- NEW FIXED CHECKBOX/RADIO LOGIC ---
+// --- FIXED CHECKBOX & RADIO LOGIC ---
 document.querySelectorAll(".check-item input").forEach(input => {
   input.addEventListener("change", (e) => {
     const item = e.target.closest(".check-item");
-    if(input.type === "checkbox"){
+    
+    if (input.type === "checkbox") {
+      // Toggles the purple background on or off
       item.classList.toggle("selected", input.checked);
     } else if (input.type === "radio") {
+      // Clears the purple background from all other options in the group
       document.querySelectorAll(`input[name="${input.name}"]`).forEach(r => {
         r.closest(".check-item").classList.remove("selected");
       });
+      // Adds the purple background to the one you just clicked
       item.classList.add("selected");
     }
   });
