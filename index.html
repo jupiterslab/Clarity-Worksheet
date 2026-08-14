@@ -276,7 +276,6 @@
     </div>
     <div class="nav-row">
       <button class="btn-ghost" onclick="go(4)">← Back</button>
-      <!-- UPDATED BUTTON FOR SUPABASE -->
       <button class="btn-primary" id="submit-btn" onclick="submitWorksheet()">See my results →</button>
     </div>
   </div>
@@ -347,15 +346,16 @@ function addSkillRow() {
   wrap.appendChild(row);
 }
 
-document.querySelectorAll(".check-item").forEach(item => {
-  item.addEventListener("click", () => {
-    const input = item.querySelector("input");
-    if(input.type==="checkbox"){
-      input.checked=!input.checked;
-      item.classList.toggle("selected",input.checked);
-    } else {
-      document.querySelectorAll(`input[name="${input.name}"]`).forEach(r=>r.closest(".check-item").classList.remove("selected"));
-      input.checked=true;
+// --- NEW FIXED CHECKBOX/RADIO LOGIC ---
+document.querySelectorAll(".check-item input").forEach(input => {
+  input.addEventListener("change", (e) => {
+    const item = e.target.closest(".check-item");
+    if(input.type === "checkbox"){
+      item.classList.toggle("selected", input.checked);
+    } else if (input.type === "radio") {
+      document.querySelectorAll(`input[name="${input.name}"]`).forEach(r => {
+        r.closest(".check-item").classList.remove("selected");
+      });
       item.classList.add("selected");
     }
   });
@@ -373,6 +373,7 @@ function showResults() {
   const name = document.getElementById("name").value.trim()||"You";
   const enjoy = document.getElementById("enjoy").value.trim();
   let tier,color,bg,headline,body,cta,ctaBtn,ctaUrl;
+  
   if(total<=12||total===0){
     tier="Early stage"; color="#7B5EA7"; bg="#F0ECF9";
     headline="You have something real — it just needs definition.";
@@ -389,7 +390,9 @@ function showResults() {
     body=`${name}, you're not stuck on clarity — you're stuck on infrastructure. A Brand & Business Assessment with Jupiter's Lab is the right next step. Let's build the foundation correctly.`;
     cta="Brand & Business Assessment"; ctaBtn="Book the Assessment →"; ctaUrl="https://jupiterslabcreativestudio.com";
   }
+  
   const display = total>0?total:"—";
+  
   document.getElementById("result-content").innerHTML=`
     <div class="result-card" style="background:${bg}; border-color:${color}22;">
       <div style="display:flex;align-items:baseline;gap:1rem;margin-bottom:0.75rem;">
@@ -409,21 +412,20 @@ function showResults() {
     </div>`;
   go("result");
 }
-
+// --- SUPABASE CONFIGURATION ---
+const supabaseUrl = https://amahvhivyxbfwprduwoh.supabase.co;
+const supabaseKey = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFtYWh2aGl2eXhiZndwcmR1d29oIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODY2MDk5OTQsImV4cCI6MjEwMjE4NTk5NH0.b8DRPZvNJTA_x7ctM0PCAD8qBsFWXfUAJrYJLlq_5nE;
+const supabaseClient = supabase.createClient(supabaseUrl, supabaseKey);
 // --- SUPABASE SUBMIT FUNCTION ---
 async function submitWorksheet() {
   const btn = document.getElementById("submit-btn");
   const name = document.getElementById("name").value.trim() || "Anonymous";
-  
-  // Grab the email from the URL parameter if it exists
   const email = new URLSearchParams(window.location.search).get('email') || "No email tracked";
 
-  // Visual feedback
   btn.textContent = "Loading results...";
   btn.disabled = true;
   btn.style.opacity = "0.7";
 
-  // Package the data
   const formData = {
     where: Array.from(document.querySelectorAll('#where input:checked')).map(el => el.value),
     q1a: document.getElementById("q1a").value,
@@ -458,7 +460,6 @@ async function submitWorksheet() {
       .insert([
         { name: name, email: email, answers: formData }
       ]);
-
     if (error) {
       console.error("Supabase Error:", error);
     }
@@ -466,7 +467,6 @@ async function submitWorksheet() {
     console.error("Fetch Error:", err);
   }
 
-  // Restore button and show results regardless of database success/fail
   btn.textContent = "See my results →";
   btn.disabled = false;
   btn.style.opacity = "1";
